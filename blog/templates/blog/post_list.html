@@ -1,0 +1,32 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+  {% for post in posts %}
+    <article class="post">
+        <time class="date">
+           Published: {{ post.created_date }}
+            {% if post.is_edited %}
+                <br>Updated: {{ post.published_date }}
+            {% endif %}
+        </time>
+        <p class="author">
+            Author: 
+            {% if post.author %}
+                {{ post.author.username }}
+            {% else %}
+                Anonymous
+            {% endif %}
+        </p>
+    </br>
+        <p>
+            {% if post.is_edited %}
+                (Edited)
+            {% endif %}
+        </p>
+        <h2><a href="{% url 'post_detail' pk=post.pk %}">{{ post.title }}</a></h2>
+        <p>{{ post.text|linebreaksbr }}</p>
+    </article>
+    </br><hr>
+  {% endfor %}
+{% endblock %}
+
